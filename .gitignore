@@ -20,3 +20,6 @@ TestResults/
 Storage/
 Logs/
 Modding_Ressources/
+
+# Packaged release archives
+dist/
