@@ -1,53 +1,70 @@
-# BetterSkillTree (Eco Mod)
+# Introduction
 
-A modular, casual-friendly skill tree and progression rebalance mod for **Eco (v0.14.x / .NET 10)**.
+Are you sick of all the point you have to pay for things that should just be connected together ? This mod is probably for you !
 
-## Features
+It change a lot the dynamic of the learning process for most professions. The idea is to stop the point insanity on things that should just be natural evolution on the mastery.
 
-- **6 Starter Jobs at Level 1**: Every new player starts with `Self Improvement`, `Gathering`, `Campfire Cooking`, `Mining`, `Logging`, and `Hunting` (non-refundable).
-- **Free Level-7 Mastery Unlocks**: Reaching Level 7 in a specialty sets the star cost of its follow-up specialties to **0 stars** (Skill Scroll still required). Players can still skip ahead by spending stars as usual.
-  - **Carpenter**: `Carpentry 7` → `Shipwright`, `Paper Milling`; `Shipwright 7` or `Paper Milling 7` → `Composites`.
-  - **Mason**: `Masonry 7` → `Pottery`, `Glassworking`; `Pottery 7` or `Glassworking 7` → `Advanced Masonry`.
-  - **Cooking**: `Campfire Cooking 7` → `Cooking`, `Baking`; `Cooking 7` → `Advanced Cooking`, `Baking`; `Baking 7` → `Advanced Baking`, `Cooking`; `Advanced Cooking 7` → `Cutting Edge Cooking`.
-  - **Smith**: `Mining 7` → `Smelting`, `Blacksmith`; `Smelting 7` → `Advanced Smelting`.
-  - **Hunter**: `Hunting 7` → `Butchery`; `Butchery 7` → `Cooking`.
-  - **Engineer**: `Basic Engineering 7` → `Mechanics`; `Mechanics 7` → `Electronics`; `Electronics 7` → `Industry`.
-- **Rebalanced Recycling Skill Book**: Uses `4x Agriculture Research Paper Advanced`, `4x Geology Research Paper Advanced`, `4x Dendrology Research Paper Advanced`, and `12x Basic Research` (instead of Modern papers).
-- **Player Onboarding & Commands**:
-  - One-time welcome dialog on first join (`Storage/BetterSkillTree_Onboarding.txt`).
-  - `/betterskilltree` (alias `/bst`) — Overview of the rework and available categories.
-  - `/betterskilltree <category>` — Detailed tree for `carpenter`, `mason`, `cooking`, `smith`, `hunter`, `engineer`, `starter`, `recycling`, or `all`.
-  - `/debugjobs` *(Admin only)* — Unlocks all skills at level 0 (without learning them) and grants 99 stars for testing.
 
-## Project Structure
 
-- [src/BetterSkillTree.Core](src/BetterSkillTree.Core) — Pure C# domain models, tree definitions, star-cost calculator, formatter, and JSON onboarding store.
-- [src/BetterSkillTree.Eco](src/BetterSkillTree.Eco) — Eco server plugin (`IModInit`, `IModKitPlugin`, `IInitializablePlugin`), `Skill.CalculateStarsNeededForSpecialty` hook, events, and `/betterskilltree` command.
-- [src/BetterSkillTree.Eco.UserCode](src/BetterSkillTree.Eco.UserCode) — Partial class extensions for `RecyclingSkillBookRecipe` and non-refundable starter skills.
-- [tests/BetterSkillTree.Tests](tests/BetterSkillTree.Tests) — xUnit test suite covering all skill tree rules, Eco skill type mappings, formatting, and persistence.
-- [scripts/deploy.ps1](scripts/deploy.ps1) — Tests and deploys `.cs` sources into `<EcoServer>\Mods\UserCode\BetterSkillTree\`.
-- [scripts/cleanup.ps1](scripts/cleanup.ps1) — Removes BetterSkillTree mod files (and onboarding state) from the Eco server folder.
-- [scripts/resetworld.ps1](scripts/resetworld.ps1) — Deletes the current world save (and mod onboarding state) on the Eco server for clean re-testing.
-- [scripts/addadmin.ps1](scripts/addadmin.ps1) — Adds a user ID (defaults to `76561198059358888`) to `Configs/Users.eco` server admins.
+# Starter jobs
 
-## Build, Test, and Deploy
+By default you only get Self Improvement from the Survivalist section.
 
-> Note: Ensure 64-bit .NET 10 SDK (`C:\Program Files\dotnet\dotnet.exe`) is used.
+Now you'll be granted by default the following jobs too :
 
-```powershell
-# Build & run unit tests
-& "C:\Program Files\dotnet\dotnet.exe" build BetterSkillTree.sln --configuration Release
-& "C:\Program Files\dotnet\dotnet.exe" test BetterSkillTree.sln --configuration Release --verbosity normal
+- Logging
+- Mining
+- Gathering
+- Campfire Cooking
 
-# Deploy to local Steam Eco Server
-powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Clean
+The idea is to give anyone who join the tools to work on anything they would need without relying too much on the others. Since leveling up jobs is still a thing that requires investment it doesn't remove the need for other. You may want to cut down some trees but it won't give you experience in campfire cooking, so you may still need the help of someone who worked harder on cooking. But you wont solely depend on him.
 
-# Remove BetterSkillTree from local Steam Eco Server
-powershell -ExecutionPolicy Bypass -File scripts/cleanup.ps1
+From my experience through multiple world, theses jobs where the one that most people took sometimes 10h later just because they needed it later on.
 
-# Reset the active world save on the local Steam Eco Server for fresh testing
-powershell -ExecutionPolicy Bypass -File scripts/resetworld.ps1 -Force
+Eco is also a game really capable to give you a freaking burn out because your always required to progress. Now at least for the starters jobs it wont be as painful as it is currently.
 
-# Add a user ID (defaults to 76561198059358888) to server admins in Configs/Users.eco
-powershell -ExecutionPolicy Bypass -File scripts/addadmin.ps1
-```
+
+
+# Learning through Mastery
+
+You can now learn for free most connected jobs when you reach the level 7 on the previous one. As an example :
+
+Carpenter 7 unlock the free learning of :
+
+- Shipwright
+- Paper Milling
+
+These two jobs at level 7 will give you the option to learn composite for free
+
+
+
+The same logic is applied for most jobs making them a mastery instead of entire new jobs.
+
+You'll still need the research to unlock the differents jobs and you're still able to learn them directly without mastery by paying the normal cost.
+
+So this modification is just a decision making change. You can either choose to invest point for fast tracking or save point by mastering each one.
+
+This should enable a lot more behaviors that will insentive players to use their point on more things. Since you can save on a lot of mastery point, you can now put them in totally different job chain so you can balance your activity between being a mason and a chief for example and won't be simply stuck in one job for 50 hours. These point can also be invested in upgrades for your table since they cost point now.
+
+
+
+# Earlier Recycling
+
+Recycling is the stupiest decision made for the game to my opinion. I don't understand how it isn't an earlier jobs from how it is needed if you don't want go all out on pollution. It felt so wrong to live 50+ hours with garbage been all other the place during my last playthrough that I got fed up with it.
+
+The skill book recipe is nerfed for easier and faster access. So you can start the jobs right when you need it :
+| Old Recipe  | New recipe |
+| ------------- | ------------- |
+| 8x Agriculture Research Paper Advanced  | 4x Agriculture Research Paper Advanced  |
+| 4 Geology Research Paper Modern  | 4 Geology Research Paper Advanced  |
+| 4 Dendrology Research Paper Modern  | 4 Dendrology Research Paper Advanced  |
+| 12 Basic Research  | 12 Basic Research  |
+
+
+No recipe are changed in the job itself, so you won't be able to get earlier garbages processing but at least you'll be able to start recycling mostly at the same time you'll be making gigantic piles of garbage.
+
+# Generative AI Disclosure
+
+This mod have been codded with the assistance of the generative AI.
+
+No assets are or will be made using AI (I'd rather have a crappy asset than an AI generated one).
