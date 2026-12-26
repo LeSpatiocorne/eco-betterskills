@@ -56,9 +56,9 @@ The skill book recipe is nerfed for easier and faster access. So you can start t
 | Old Recipe  | New recipe |
 | ------------- | ------------- |
 | 8x Agriculture Research Paper Advanced  | 4x Agriculture Research Paper Advanced  |
-| 4 Geology Research Paper Modern  | 4 Geology Research Paper Advanced  |
-| 4 Dendrology Research Paper Modern  | 4 Dendrology Research Paper Advanced  |
-| 12 Basic Research  | 12 Basic Research  |
+| 4x Geology Research Paper Modern  | 4x Geology Research Paper Advanced  |
+| 4x Dendrology Research Paper Modern  | 4x Dendrology Research Paper Advanced  |
+| 12x Basic Research  | 12x Basic Research  |
 
 
 No recipe are changed in the job itself, so you won't be able to get earlier garbages processing but at least you'll be able to start recycling mostly at the same time you'll be making gigantic piles of garbage.
