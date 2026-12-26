@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <RootNamespace>Eco.Mods.BetterSkillTree</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BetterSkillTree.Core\BetterSkillTree.Core.csproj" />
+    <PackageReference Include="Eco.ReferenceAssemblies" Version="0.14.3.3-beta-release-1139" />
+  </ItemGroup>
+
+</Project>

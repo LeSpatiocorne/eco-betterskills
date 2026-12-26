@@ -1,0 +1,22 @@
+# .NET build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+*.trx
+*.coverage
+
+# Rider / VS Code
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Local Eco test storage
+.eco-server/
+Storage/
+Logs/
+Modding_Ressources/
